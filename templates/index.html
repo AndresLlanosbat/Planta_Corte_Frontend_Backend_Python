@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planta de Corte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+
+<h1>PLANTA DE CORTE</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Hr</th>
+            <th>Meta</th>
+            <th>Reales</th>
+            <th>% Eficiencia</th>
+            <th>Variación</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in reporte %}
+        <tr>
+            <td>{{ fila.hr }}</td>
+            <td>{{ fila.meta }}</td>
+            <td>{{ fila.reales }}</td>
+            <td>{{ fila.eficiencia }}%</td>
+            <td>{{ fila.variacion }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Totales</h2>
+<p>Meta Total: {{ total_meta }}</p>
+<p>Reales Totales: {{ total_reales }}</p>
+<p>Eficiencia Total: {{ eficiencia_total }}%</p>
+<p>Variación Total: {{ variacion_total }}</p>
+
+</div>
+</body>
+</html>
